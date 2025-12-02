@@ -1,10 +1,29 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+This project is a feature-rich Pokédex inspired experience built with bare React Native.
+
+## What’s Included
+
+- **Pokédex core**: Search by name/ID/type with text or voice, type filters, offline cache for the last 10 searches, and evolution/flavor detail pages.
+- **Geolocation hunt mode**: Uses GPS + `react-native-maps` to spawn encounters based on real-world biomes, complete with local notifications.
+- **AR/Camera**: Lightweight AR overlay leveraging `react-native-vision-camera` + device sensors for capture and AR exploration.
+- **VR-lite**: Gyroscope-driven 360° habitat viewer built on `react-native-sensors`.
+- **Mic & multimedia**: Voice search through `react-native-voice`, lazy-loaded sprites, and capture gallery persistence.
+- **Sharing & gamification**: Share detail entries or trainer progress, earn biome badges, and complete daily challenges without any external database.
 
 # Getting Started
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-## Step 1: Start Metro
+## Step 1: Install native dependencies
+
+After cloning/installing JS deps, install pods for iOS:
+
+```sh
+cd ios && pod install
+```
+
+Android users should sync Gradle to ensure all native modules (`react-native-maps`, `react-native-vision-camera`, etc.) are registered.
+
+## Step 2: Start Metro
 
 First, you will need to run **Metro**, the JavaScript build tool for React Native.
 
@@ -18,7 +37,7 @@ npm start
 yarn start
 ```
 
-## Step 2: Build and run your app
+## Step 3: Build and run your app
 
 With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
@@ -62,36 +81,21 @@ If everything is set up correctly, you should see your new app running in the An
 
 This is one way to run your app — you can also build it directly from Android Studio or Xcode.
 
-## Step 3: Modify your app
+## Testing & QA
 
-Now that you have successfully run the app, let's make changes!
+- Run `npm test` for Jest suites (add more tests around hooks/services as needed).
+- Hardware-driven features (camera, mic, GPS, notifications) require manual validation on device/emulator with permissions granted (`react-native-permissions` prompts automatically).
+- To test offline caching, toggle airplane mode after performing a few searches; the recent search section will still populate the list.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Environment & Security
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Sensitive keys (e.g., Google Maps) should be managed through `.env` + native config as usual. This project does not ship with any secrets.
+- Permissions handled via `react-native-permissions` + module-specific requests (`VisionCamera`, `geolocation`, etc.).
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## Reporting
 
-## Congratulations! :tada:
+When compiling the final submission, include:
 
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1. A short screen recording walking through Pokédex search, detail view, hunt mode, AR capture, and profile screens.
+2. Notable engineering challenges (e.g., AR overlay accuracy, notification scheduling) plus mitigations.
+3. Any known limitations or device-specific caveats discovered during manual testing.
